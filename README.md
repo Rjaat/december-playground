@@ -15,3 +15,7 @@ Initial local holdout ROC AUC was 0.835447 on 139,938 rows, with 404 boosting ro
 Run python improve.py to compare shallow LightGBM and CatBoost on the same five stratified folds. Outputs include per-fold held-out probabilities and test probabilities under outputs/improve. The script reports AUC for five blend weights and writes an equal-weight candidate. Weight comparisons reuse validation folds, so gains need confirmation and are subject to selection bias. The original single holdout uses different rows and is not directly comparable to these folds.
 
 A complete run can take substantial CPU time. requirements.lock records the local environment.
+
+First paired fold results: shallow LightGBM 0.835512, CatBoost 0.836031 and 75% CatBoost blend 0.836168. The preliminary single-fold blend was submitted as 59927540. Its weight was selected on this fold, so the gain is exploratory. Rebuild with python blend.py.
+
+Run python feature_experiment.py for a paired ablation of seven numeric ratios and workload differences on the same five folds. These are hypotheses until the saved validation results show a consistent gain.
