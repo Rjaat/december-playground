@@ -9,3 +9,9 @@ Create a virtual environment, install requirements.txt and download competition 
 No new submission is made by the training script. This competition awards swag, not cash.
 
 Initial local holdout ROC AUC was 0.835447 on 139,938 rows, with 404 boosting rounds. This is a local estimate, not a new public leaderboard score. Predictions were generated without submitting.
+
+## Five-fold comparison
+
+Run python improve.py to compare shallow LightGBM and CatBoost on the same five stratified folds. Outputs include per-fold held-out probabilities and test probabilities under outputs/improve. The script reports AUC for five blend weights and writes an equal-weight candidate. Weight comparisons reuse validation folds, so gains need confirmation and are subject to selection bias. The original single holdout uses different rows and is not directly comparable to these folds.
+
+A complete run can take substantial CPU time. requirements.lock records the local environment.
