@@ -11,3 +11,5 @@ These experiments do not show a path to top three yet. Complete CatBoost OOF res
 ## Three-fold blend
 
 The unchanged 75/25 blend beat shallow LightGBM on folds 0, 1 and 2, by 0.000657, 0.000476 and 0.000530 respectively. Averaged their test predictions and submitted as 59927949. Reproduce with python blend_folds.py, which uses paired completed folds only. Remaining folds were not available when this candidate was generated.
+
+Three-fold submission 59927949 scored 0.83713 public, up 0.00016 from the single-fold blend.
