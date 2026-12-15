@@ -13,3 +13,9 @@ These experiments do not show a path to top three yet. Complete CatBoost OOF res
 The unchanged 75/25 blend beat shallow LightGBM on folds 0, 1 and 2, by 0.000657, 0.000476 and 0.000530 respectively. Averaged their test predictions and submitted as 59927949. Reproduce with python blend_folds.py, which uses paired completed folds only. Remaining folds were not available when this candidate was generated.
 
 Three-fold submission 59927949 scored 0.83713 public, up 0.00016 from the single-fold blend.
+
+## Kaggle GPU candidate
+
+Launched https://www.kaggle.com/code/meraaz/december-attrition-gpu-cv with five paired stratified folds. CatBoost uses GPU training, depth 6, up to 3,000 rounds and early stopping. The shallow LightGBM control is unchanged. GPU algorithms and hyperparameters differ from the local CatBoost run, so compare validation predictions directly before accepting the candidate.
+
+The notebook exports per-fold validation indices, probabilities and test predictions. Its default submission uses 75% CatBoost and 25% LightGBM averaged across five folds. This file is a candidate, not automatically submitted. No Kaggle AI credits are used. Build with python build_gpu.py.
