@@ -19,3 +19,5 @@ Three-fold submission 59927949 scored 0.83713 public, up 0.00016 from the single
 Launched https://www.kaggle.com/code/meraaz/december-attrition-gpu-cv with five paired stratified folds. CatBoost uses GPU training, depth 6, up to 3,000 rounds and early stopping. The shallow LightGBM control is unchanged. GPU algorithms and hyperparameters differ from the local CatBoost run, so compare validation predictions directly before accepting the candidate.
 
 The notebook exports per-fold validation indices, probabilities and test predictions. Its default submission uses 75% CatBoost and 25% LightGBM averaged across five folds. This file is a candidate, not automatically submitted. No Kaggle AI credits are used. Build with python build_gpu.py.
+
+The local process stopped before completing CatBoost folds 3 and 4. Added resume support that verifies cached validation indices before reusing predictions. Restarted the remaining folds. The separate GPU run remains a distinct candidate.

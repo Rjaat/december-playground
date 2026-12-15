@@ -45,6 +45,18 @@ for fold, (fit, val) in enumerate(StratifiedKFold(args.folds, shuffle=True, rand
                                   allow_writing_files=False)
     }
     for name, model in models.items():
+        cache = out/f"{name}-fold{fold}.npz"
+        if cache.exists():
+            saved = np.load(cache)
+            if not np.array_equal(saved["indices"], val):
+                raise ValueError("Cached fold indices differ")
+            oof[name][val] = saved["oof"]
+            preds[name].append(saved["test"])
+            report = dict(fold=fold, model=name,
+                          auc=roc_auc_score(y.iloc[val], saved["oof"]))
+            reports.append(report)
+            print({**report, "cached": True}, flush=True)
+            continue
         xx, tt = (raw, raw_test) if name=="cat" else (x,test)
         if name == "cat":
             model.fit(xx.iloc[fit], y.iloc[fit], cat_features=cats,
