@@ -19,3 +19,5 @@ A complete run can take substantial CPU time. requirements.lock records the loca
 First paired fold results: shallow LightGBM 0.835512, CatBoost 0.836031 and 75% CatBoost blend 0.836168. The preliminary single-fold blend was submitted as 59927540. Its weight was selected on this fold, so the gain is exploratory. Rebuild with python blend.py.
 
 Run python feature_experiment.py for a paired ablation of seven numeric ratios and workload differences on the same five folds. These are hypotheses until the saved validation results show a consistent gain.
+
+Submission 59927540 scored 0.83697 public, an improvement of 0.00022 over 0.83675. Remaining fold and feature runs are still pending.
