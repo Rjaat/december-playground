@@ -7,3 +7,7 @@ The seven-feature ablation reduced shallow LightGBM AUC by 0.000194 on fold0 and
 The five-fold spline additive model scored mean fold AUC 0.832330. On fold0, adding 10% spline reduced blend AUC from 0.836168 to 0.836070. Higher weights hurt more. Excluded from submissions.
 
 These experiments do not show a path to top three yet. Complete CatBoost OOF results before choosing the next ensemble.
+
+## Three-fold blend
+
+The unchanged 75/25 blend beat shallow LightGBM on folds 0, 1 and 2, by 0.000657, 0.000476 and 0.000530 respectively. Averaged their test predictions and submitted as 59927949. Reproduce with python blend_folds.py, which uses paired completed folds only. Remaining folds were not available when this candidate was generated.
