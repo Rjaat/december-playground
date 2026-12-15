@@ -7,3 +7,5 @@ The account already has a December 4 LightGBM submission scoring 0.83675 public.
 Create a virtual environment, install requirements.txt and download competition data into data/. Run python train.py. Results and predictions are written to outputs/. A single holdout provides an initial estimate. Use cross-validation before selecting a final model.
 
 No new submission is made by the training script. This competition awards swag, not cash.
+
+Initial local holdout ROC AUC was 0.835447 on 139,938 rows, with 404 boosting rounds. This is a local estimate, not a new public leaderboard score. Predictions were generated without submitting.
