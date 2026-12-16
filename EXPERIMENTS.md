@@ -29,3 +29,7 @@ All five local and GPU folds completed. A 25% GPU CatBoost / 56.25% CPU CatBoost
 Submitted as 59966554. Reproduce from downloaded GPU outputs and local fold predictions using python compare_gpu.py.
 
 Submission 59966554 scored 0.83720 public, up 0.00007 from 0.83713.
+
+## GPU regularization follow-up
+
+Version 2 tests depth 4 CatBoost with learning rate 0.03 and up to 4,000 rounds against v1 depth 6. Same folds and shallow LightGBM control. Early stopping remains enabled. Multiple hyperparameters change, so this is a candidate comparison rather than an isolated depth ablation. Download into a separate output directory to preserve v1 predictions.

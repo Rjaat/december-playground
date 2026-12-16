@@ -5,7 +5,7 @@ root=Path(__file__).resolve().parent
 source=(root/"improve.py").read_text()
 source=source.replace('args = parser.parse_args()', 'args = parser.parse_args([])')
 source=source.replace('"data/', '"/kaggle/input/competitions/playground-series-s6e12/')
-source=source.replace('iterations=1800, depth=5, learning_rate=.045', 'iterations=3000, depth=6, learning_rate=.035')
+source=source.replace('iterations=1800, depth=5, learning_rate=.045', 'iterations=4000, depth=4, learning_rate=.03')
 source=source.replace('thread_count=4, random_seed=42, verbose=False,', 'task_type="GPU", devices="0", thread_count=4, random_seed=42, verbose=250,')
 source=source.replace('sample["attrition"] = .5*np.mean(preds["cat"],axis=0)+.5*np.mean(preds["shallow"],axis=0)', 'sample["attrition"] = .75*np.mean(preds["cat"],axis=0)+.25*np.mean(preds["shallow"],axis=0)')
 notebook={"nbformat":4,"nbformat_minor":5,
