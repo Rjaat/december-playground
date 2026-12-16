@@ -49,3 +49,5 @@ Regularized submission 59975103 scored 0.83722 public, up 0.00002. XGBoost previ
 A 25% XGBoost addition improved all five folds and pooled OOF AUC from 0.836132 to 0.836221. Submitted as 59976647. The blend weight was chosen on these folds, so this remains subject to selection bias.
 
 Launched XGBoost version 2 at depth 3, changing only depth relative to v1. Preserve v1 under outputs/xgb-v1 and download the next outputs separately before comparison.
+
+Submission 59976647 scored 0.83733 public, up 0.00011 over 0.83722.
