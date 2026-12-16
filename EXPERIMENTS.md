@@ -41,3 +41,5 @@ The GPU v2 candidate is still training. compare_regularized.py compares it again
 Regularized GPU v2 contributed positively on all folds at 25% weight. Pooled OOF AUC 0.836132 vs 0.836098. A 50% weight scored marginally higher pooled AUC but hurt one fold, so selected 25%. Submitted this candidate for scoring.
 
 Launched a separate five-fold GPU XGBoost benchmark using depth 4, early stopping and the same fold indices. Its complementary value remains unmeasured.
+
+Regularized submission 59975103 scored 0.83722 public, up 0.00002. XGBoost preview is at https://www.kaggle.com/code/meraaz/december-attrition-xgboost-cv.
