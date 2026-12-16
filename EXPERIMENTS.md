@@ -27,3 +27,5 @@ The local process stopped before completing CatBoost folds 3 and 4. Added resume
 All five local and GPU folds completed. A 25% GPU CatBoost / 56.25% CPU CatBoost / 18.75% shallow LightGBM blend scored pooled OOF AUC 0.836098, versus 0.836048 for the CPU blend. All five folds improved. This is a small validation gain with blend-selection bias. Full fold comparisons are in gpu-comparison.json.
 
 Submitted as 59966554. Reproduce from downloaded GPU outputs and local fold predictions using python compare_gpu.py.
+
+Submission 59966554 scored 0.83720 public, up 0.00007 from 0.83713.
