@@ -22,7 +22,7 @@ for c in x:
 reports=[]
 preds=[]
 for f,(fit,val) in enumerate(StratifiedKFold(5,shuffle=True,random_state=42).split(x,y)):
-    model=XGBClassifier(n_estimators=4000,max_depth=4,learning_rate=.035,
+    model=XGBClassifier(n_estimators=4000,max_depth=3,learning_rate=.035,
                         min_child_weight=30,reg_lambda=10,subsample=.85,
                         colsample_bytree=.9,tree_method="hist",device="cuda",
                         enable_categorical=True,eval_metric="auc",

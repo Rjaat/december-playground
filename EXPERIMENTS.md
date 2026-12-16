@@ -43,3 +43,9 @@ Regularized GPU v2 contributed positively on all folds at 25% weight. Pooled OOF
 Launched a separate five-fold GPU XGBoost benchmark using depth 4, early stopping and the same fold indices. Its complementary value remains unmeasured.
 
 Regularized submission 59975103 scored 0.83722 public, up 0.00002. XGBoost preview is at https://www.kaggle.com/code/meraaz/december-attrition-xgboost-cv.
+
+## XGBoost contribution
+
+A 25% XGBoost addition improved all five folds and pooled OOF AUC from 0.836132 to 0.836221. Submitted as 59976647. The blend weight was chosen on these folds, so this remains subject to selection bias.
+
+Launched XGBoost version 2 at depth 3, changing only depth relative to v1. Preserve v1 under outputs/xgb-v1 and download the next outputs separately before comparison.
