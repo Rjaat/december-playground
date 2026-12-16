@@ -33,3 +33,7 @@ Submission 59966554 scored 0.83720 public, up 0.00007 from 0.83713.
 ## GPU regularization follow-up
 
 Version 2 tests depth 4 CatBoost with learning rate 0.03 and up to 4,000 rounds against v1 depth 6. Same folds and shallow LightGBM control. Early stopping remains enabled. Multiple hyperparameters change, so this is a candidate comparison rather than an isolated depth ablation. Download into a separate output directory to preserve v1 predictions.
+
+## Regularized candidate comparison
+
+The GPU v2 candidate is still training. compare_regularized.py compares it against the exact five-fold blend that scored 0.83720, using matched held-out indices. It exports regularized-selected.csv after evaluating five weights. Run only after downloading all v2 outputs to outputs/gpu-v2. The selected weight is subject to validation selection bias. Do not infer a gain before inspecting the report.
