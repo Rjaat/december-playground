@@ -21,3 +21,9 @@ Launched https://www.kaggle.com/code/meraaz/december-attrition-gpu-cv with five 
 The notebook exports per-fold validation indices, probabilities and test predictions. Its default submission uses 75% CatBoost and 25% LightGBM averaged across five folds. This file is a candidate, not automatically submitted. No Kaggle AI credits are used. Build with python build_gpu.py.
 
 The local process stopped before completing CatBoost folds 3 and 4. Added resume support that verifies cached validation indices before reusing predictions. Restarted the remaining folds. The separate GPU run remains a distinct candidate.
+
+## Completed GPU comparison
+
+All five local and GPU folds completed. A 25% GPU CatBoost / 56.25% CPU CatBoost / 18.75% shallow LightGBM blend scored pooled OOF AUC 0.836098, versus 0.836048 for the CPU blend. All five folds improved. This is a small validation gain with blend-selection bias. Full fold comparisons are in gpu-comparison.json.
+
+Submitted as 59966554. Reproduce from downloaded GPU outputs and local fold predictions using python compare_gpu.py.
