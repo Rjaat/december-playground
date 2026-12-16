@@ -29,7 +29,8 @@ report={str(w):dict(auc=roc_auc_score(y,p),fold_auc=fold_scores[w]) for w,p in o
 print(json.dumps(report,indent=2))
 (root/"regularized-comparison.json").write_text(json.dumps(report,indent=2))
 # Select using pooled OOF AUC. Report fold scores to expose inconsistent gains.
-best=max(oofs,key=lambda w: report[str(w)]["auc"])
+eligible = [w for w in oofs if np.all(np.asarray(fold_scores[w]) >= np.asarray(fold_scores[0]))]
+best=max(eligible,key=lambda w: report[str(w)]["auc"])
 s=pd.read_csv("data/sample_submission.csv")
 assert s.id.equals(pd.read_csv("data/test.csv",usecols=["id"]).id) and s.id.is_unique
 s["attrition"]=np.mean(tests[best],axis=0)

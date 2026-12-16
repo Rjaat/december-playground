@@ -4,3 +4,4 @@ data/
 outputs/
 __pycache__/
 kaggle-gpu/gpu.ipynb
+kaggle-xgb/xgb.ipynb

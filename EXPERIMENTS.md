@@ -37,3 +37,7 @@ Version 2 tests depth 4 CatBoost with learning rate 0.03 and up to 4,000 rounds 
 ## Regularized candidate comparison
 
 The GPU v2 candidate is still training. compare_regularized.py compares it against the exact five-fold blend that scored 0.83720, using matched held-out indices. It exports regularized-selected.csv after evaluating five weights. Run only after downloading all v2 outputs to outputs/gpu-v2. The selected weight is subject to validation selection bias. Do not infer a gain before inspecting the report.
+
+Regularized GPU v2 contributed positively on all folds at 25% weight. Pooled OOF AUC 0.836132 vs 0.836098. A 50% weight scored marginally higher pooled AUC but hurt one fold, so selected 25%. Submitted this candidate for scoring.
+
+Launched a separate five-fold GPU XGBoost benchmark using depth 4, early stopping and the same fold indices. Its complementary value remains unmeasured.

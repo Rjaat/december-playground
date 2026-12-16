@@ -1,0 +1,17 @@
+{
+  "id": "meraaz/december-attrition-xgboost-cv",
+  "title": "December Attrition XGBoost CV",
+  "code_file": "xgb.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": true,
+  "enable_internet": false,
+  "machine_shape": "NvidiaTeslaT4",
+  "competition_sources": [
+    "playground-series-s6e12"
+  ],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "model_sources": []
+}
