@@ -55,3 +55,7 @@ Submission 59976647 scored 0.83733 public, up 0.00011 over 0.83722.
 Depth3 XGBoost at 25% contribution improved all five folds, pooled OOF 0.836257. Submission 59977639 scored 0.83737, up 0.00004.
 
 Next research inputs were downloaded under data/ (excluded from Git). Original dataset uditjain13/employee-attrition-and-hr-analytics-2026 is CC0. Public prediction bank georgymamarin/s6e12-oof-test-predictions-16-models-one-split is Apache-2.0. Its README reports a 16-model starter OOF near 0.837395 and public ensembles above our current score. These are author-reported results, not our results. Fold maps and provenance must be verified before blending with local predictions.
+
+## Attributed public-stack reproduction
+
+Reproduced the public stack133 test probabilities from Georgy Mamarin's Apache-2.0 dataset georgymamarin/s6e12-oof-test-predictions-16-models-one-split. Verified exact train/test ID coverage, unique IDs, finite values and probability ranges. Averaging sigmoid-transformed nested seed columns gives OOF AUC 0.837439. This is a reproduction of the author's released ensemble, not independent model training. Underlying base-model stopping/provenance has not been independently audited. Reproduce with public_stack.py using the Name That LLM environment (pandas, pyarrow, scipy, sklearn).
