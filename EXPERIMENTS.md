@@ -59,3 +59,5 @@ Next research inputs were downloaded under data/ (excluded from Git). Original d
 ## Attributed public-stack reproduction
 
 Reproduced the public stack133 test probabilities from Georgy Mamarin's Apache-2.0 dataset georgymamarin/s6e12-oof-test-predictions-16-models-one-split. Verified exact train/test ID coverage, unique IDs, finite values and probability ranges. Averaging sigmoid-transformed nested seed columns gives OOF AUC 0.837439. This is a reproduction of the author's released ensemble, not independent model training. Underlying base-model stopping/provenance has not been independently audited. Reproduce with public_stack.py using the Name That LLM environment (pandas, pyarrow, scipy, sklearn).
+
+Submission 60022723 scored 0.83884 public. This is an attributed reproduction of the released stack. Our independently trained ensemble remains 0.83737.
