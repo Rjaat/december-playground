@@ -87,3 +87,36 @@ Download `part4_stack_p4_oof.csv` and `part4_submission_stack_p4.csv` from [good
 Two thirds Part 4 and one third cross-bank on the logit scale improved all five folds against the cross-bank baseline, from 0.837606 to 0.837784 pooled. Part 4 alone reached 0.837787. The blend led Part 4 alone on three folds, with no convincing overall advantage. These stacks can share base models and the same validation limitations apply.
 
 Kaggle submission 60039761 scored 0.83886 public (+0.00002). This is a blend of public predictions. Our independently trained best remains 0.83737.
+
+## 2026-12-18 (afternoon) — Super-bank evaluation (fresh workspace)
+
+Rebuilt the workspace from scratch (fresh clone; ~2.3 GB of banks fetched:
+dariushafshar 393-model super-bank, updated Mamarin 55-model, areebbb,
+Tsiakoulias, goodpjw2008). The goodpjw2008 dataset was updated the same
+morning; its part4 test file still matches the recorded SHA-256 exactly.
+
+Baseline chain reproduced: cross_bank.py w=0.5 -> 0.837606, series_blend.py
+w=2/3 -> 0.837784 pooled (matches the 0.83886-public submission).
+
+super_blend.py (new) verifies the super-bank fold map equals
+StratifiedKFold(5, seed 42) and reproduces the author's nested stack:
+0.837836 pooled (README claims 0.837836; folds 0.837815 0.838247 0.836940
+0.838612 0.837654). Banks.csv shows the super-bank already contains the
+Tsiakoulias (26/26), Mamarin (51/55) and goodpjw2008 (34/35) members, so
+our older blend is nearly a subset of it.
+
+Logit-level blends of the current best with the stack: pooled rises
+monotonically with weight (0.1 -> 0.837809 ... 0.5 -> 0.837867). At w=0.5
+all five folds beat the current-best baseline, but folds 2 and 3 fall
+marginally short of the stack alone (by 0.000028 / 0.000015), and the
+weight was chosen on these same folds (selection bias; the repo caveat
+about shared base models applies). Class agreement between the current
+best and the stack-alone candidate is 99.63% (1103/299867 rows), so a
+public-LB A/B would be nearly uninformative.
+
+Decision: HOLD submission. Public LB is saturated at ~0.8388-0.8389 for
+all candidates; daily slots are shared with the Name That LLM track.
+Candidates on disk: outputs/super-only.csv (stack alone; beats the
+current best pooled and on 4/5 folds) and, if desired, a w=0.5 blend
+regenerated from super_blend.py outputs. Deadline 2026-12-31 leaves time
+for a proper nested adds_anything evaluation and attribution writeup.
