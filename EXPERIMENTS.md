@@ -61,3 +61,29 @@ Next research inputs were downloaded under data/ (excluded from Git). Original d
 Reproduced the public stack133 test probabilities from Georgy Mamarin's Apache-2.0 dataset georgymamarin/s6e12-oof-test-predictions-16-models-one-split. Verified exact train/test ID coverage, unique IDs, finite values and probability ranges. Averaging sigmoid-transformed nested seed columns gives OOF AUC 0.837439. This is a reproduction of the author's released ensemble, not independent model training. Underlying base-model stopping/provenance has not been independently audited. Reproduce with public_stack.py using the Name That LLM environment (pandas, pyarrow, scipy, sklearn).
 
 Submission 60022723 scored 0.83884 public. This is an attributed reproduction of the released stack. Our independently trained ensemble remains 0.83737.
+
+## 2026-12-18 — Cross-bank blend
+
+Adding our own ensemble to Georgy Mamarin's stack133 reduced AUC on every fold at every tested positive weight (5%, 10%, 20%, 30%, 50%). At 5% the pooled score fell from 0.837439 to 0.837434. Skipped submission. Run `python blend_public.py` with the local model caches.
+
+To reproduce the next experiment, unpack [Georgy Mamarin's Apache-2.0 bank](https://www.kaggle.com/datasets/georgymamarin/s6e12-oof-test-predictions-16-models-one-split) in `data/public-bank` and [Dimitrios Tsiakoulias's CC0 bank](https://www.kaggle.com/datasets/dimitriostsiakoulias/s6e12-attrition-oof-test-predictions) (26 models) in `data/dt`. Run `python cross_bank.py` with competition CSVs in `data/`. We checked IDs, labels and the second bank's five folds against seed 42. We fit a regularized logistic regression to its standardized logits, refit on all out-of-fold rows for test inference and averaged its logit with stack133's logit.
+
+| Second bank weight | Pooled validation AUC |
+|---|---|
+| 0% | 0.837439 |
+| 25% | 0.837550 |
+| 50% | 0.837606 |
+| 75% | 0.837608 |
+| 100% | 0.837556 |
+
+The predefined 50% candidate improved all five folds. The 75% candidate trailed it on three folds. These comparisons reuse public out-of-fold predictions. Base training wasn't repeated inside each validation split, so the estimate may be optimistic.
+
+Kaggle submission 60039685 scored 0.83884, tying 60022723 at displayed precision.
+
+## 2026-12-18 — Part 4 stack
+
+Download `part4_stack_p4_oof.csv` and `part4_submission_stack_p4.csv` from [goodpjw2008's CC0 series artifacts](https://www.kaggle.com/datasets/goodpjw2008/s6e12-attrition-series-artifacts) to `data/series/`. Run `python series_blend.py` after `python cross_bank.py`. This checks row IDs, the author's test SHA-256 and both published fold assignments. It excludes the separate public-score-fitted adjustment.
+
+Two thirds Part 4 and one third cross-bank on the logit scale improved all five folds against the cross-bank baseline, from 0.837606 to 0.837784 pooled. Part 4 alone reached 0.837787. The blend led Part 4 alone on three folds, with no convincing overall advantage. These stacks can share base models and the same validation limitations apply.
+
+Kaggle submission 60039761 scored 0.83886 public (+0.00002). This is a blend of public predictions. Our independently trained best remains 0.83737.

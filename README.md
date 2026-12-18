@@ -1,5 +1,7 @@
 # December Playground — employee attrition
 
+As of December 18, our best public score is **0.83886** with a blend of public predictions. Our independently trained ensemble reached **0.83737**. See [experiments and credits](EXPERIMENTS.md) for reproduction steps and validation limits.
+
 Competition https://www.kaggle.com/competitions/playground-series-s6e12
 
 The account already has a December 4 LightGBM submission scoring 0.83675 public. This project establishes a reproducible local comparison. It predicts the probability of attrition using native categorical LightGBM features, early stopping and a stratified 20% holdout. The ID column is excluded.
