@@ -1,5 +1,9 @@
 # December Playground — employee attrition
 
+> **Resume here (any machine):** read [STATE.md](STATE.md) and do the first
+> unchecked item under *Plan*. Rebuild steps, verified numbers, decision rules
+> and the data/file map all live there.
+
 As of December 18, our best public score is **0.83886** with a blend of public predictions. Our independently trained ensemble reached **0.83737**. See [experiments and credits](EXPERIMENTS.md) for reproduction steps and validation limits.
 
 Competition https://www.kaggle.com/competitions/playground-series-s6e12
