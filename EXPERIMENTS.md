@@ -167,3 +167,17 @@ Run `extra_predictions.py` first to rebuild `outputs/incumbent.npz`. The regener
 | Local neural interaction ranks | 0.837870911 | 0 |
 
 The CPU model alone reached 0.830375 pooled. All four corrections missed the adoption threshold. No submission. The private [Kaggle GPU run](https://www.kaggle.com/code/meraaz/december-attrition-interactions) was queued at 17:26 UTC. Its execution cap is 1,800 seconds. Version 1 uses the same model and training schedule as the local port.
+
+## December 19 — Completed GPU run and disagreement tests
+
+[Private GPU version 1](https://www.kaggle.com/code/meraaz/december-attrition-interactions) completed. Its standalone pooled AUC was 0.830387705. We verified IDs and labels against the competition files and checked that the incumbent scores matched the submitted probabilities.
+
+| Test | Pooled AUC | Folds beating 60124142 |
+|---|---:|---:|
+| Incumbent | 0.837872681 | — |
+| GPU rank correction | 0.837872563 | 2 |
+| Adjust stack weights by risk and disagreement | 0.837871210 | 4 |
+| Include GPU rank difference in that adjustment | 0.837871878 | 2 |
+| Double the existing tree correction | 0.837871678 | 2 |
+
+Download the kernel output to `outputs/nn` and run `rank_screen.py`, `disagreement_gate.py` and `tree_strength.py` after the incumbent rebuild. The disagreement experiment uses a penalized update estimated separately on four folds for each held-out fold. The stack-only adjustment lost 0.00000724 on the fifth fold, outweighing four smaller gains. The tree test doubles the original fold-specific change in log odds from the equal blend. Repeated comparisons on cached predictions remain exploratory. No candidate met the submission rule.

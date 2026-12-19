@@ -58,7 +58,7 @@ distinct — which is why baseline+stack blending still gains.
 
 December 19, 17:26 UTC. The sequence ranks, pair frequencies, per-value shifts and local neural corrections failed the five-fold check. Best remains 60124142. No new competition submission. Three slots last reported.
 
-- [ ] Check `kaggle kernels status meraaz/december-attrition-interactions`. When complete, download its output to `outputs/nn` and run `python rank_screen.py` with pyarrow. Compare against 0.837872681 pooled and all five incumbent folds.
+- [x] December 19, 18:17 UTC. GPU v1 completed and predictions were verified. The rank correction, both disagreement tests and doubled tree correction failed to improve pooled AUC. No submission. See EXPERIMENTS.md.
 
 The latest screen used a fixed offset and held-out corrections (see EXPERIMENTS.md). The full nested comparison below remains open. Run `python hr_pairs.py` then `python extra_predictions.py` to reproduce the new best with local fold caches. Compare future candidates against the corrected scores.
 
