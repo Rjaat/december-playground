@@ -4,12 +4,11 @@
 > update this file + `EXPERIMENTS.md` and commit. Resume from any machine via
 > *Rebuild on a fresh machine* below.
 
-**Last updated:** 2026-12-18 (afternoon session — super-bank evaluation, submission HOLD)
+**Last updated:** 2026-12-19 (equal blend tied public best)
 **Competition:** https://www.kaggle.com/competitions/playground-series-s6e12
 (Predicting Employee Attrition) · target `attrition` · metric **ROC-AUC**
 **Deadline: 2026-12-31 23:59** · Playground (swag) · ~2,125 teams · our rank ≈ 442
-**Slot warning:** Kaggle daily submission slots are SHARED with the Name That
-LLM track (~3 remained on Dec 18). Check that track's state before spending.
+Kaggle reported four December submissions remaining after 60124024.
 
 ## Standing (public LB)
 
@@ -22,6 +21,7 @@ LLM track (~3 remained on Dec 18). Check that track's state before spending.
 | 60022723 | Dec 17 | Mamarin stack133 attributed reproduction | 0.83884 |
 | 60039685 | Dec 18 | + Tsiakoulias cross-bank 50% | 0.83884 |
 | **60039761** | Dec 18 03:01 | **2/3 goodpjw2008 Part4 + 1/3 cross-bank — CURRENT BEST** | **0.83886** |
+| 60124024 | Dec 19 16:52 UTC | 50% prior best + 50% 393-model stack | **0.83886** |
 
 ## Verified local numbers (Dec 18 afternoon, fresh workspace)
 
@@ -58,14 +58,14 @@ distinct — which is why baseline+stack blending still gains.
       `data/super-bank/load_bank.py`; test our independent ensemble OOF and the
       updated Mamarin `lab_*`/`controls_*` files from `data/public-bank/`).
       Decide the final composition from evidence, not guesswork.
-- [ ] **Build the final composite** — front-runner: ½ baseline + ½ super-bank
+- [x] **Build the equal composite** via `half_super.py` (0.837867 OOF). Original plan — front-runner: ½ baseline + ½ super-bank
       (regenerate via `super_blend.py`, or whatever `adds_anything` validates).
       Save the submission CSV under `outputs/` and record OOF in EXPERIMENTS.md.
-- [ ] **Submit days before Dec 31** (never last-hour) with attribution in the
+- [x] **Submitted 60124024 on Dec 19** (never last-hour) with attribution in the
       description: credit dariushafshar (CC-BY-4.0) + source-bank authors per
       the super-bank README credits table (Mamarin, superduperspacezebra,
       goodpjw2008, monya1, amanatar, areebbb, Tsiakoulias, …).
-- [ ] Keep the 0.83886 submission banked until the replacement reads ≥ it on
+- [x] Keep the 0.83886 submission banked until the replacement reads ≥ it on
       public (or OOF-justified with documented caveat).
 
 ## Decision rules (repo culture — do not relax)

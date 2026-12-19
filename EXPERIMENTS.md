@@ -120,3 +120,9 @@ Candidates on disk: outputs/super-only.csv (stack alone; beats the
 current best pooled and on 4/5 folds) and, if desired, a w=0.5 blend
 regenerated from super_blend.py outputs. Deadline 2026-12-31 leaves time
 for a proper nested adds_anything evaluation and attribution writeup.
+
+## December 19 — Equal blend tied on Kaggle
+
+Submission 60124024 scored 0.83886, tying 60039761. Run `python half_super.py` after rebuilding cross-bank and downloading the December 17 [dariushafshar super-bank](https://www.kaggle.com/datasets/dariushafshar/s6e12-oof-super-bank) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), see its README credits for the 32 underlying sources). We averaged its logits with the previous Part 4, Mamarin and Tsiakoulias blend. The script pins local file hashes. The stack arrays have no IDs, so alignment relies on documented CSV order, reproduced fold assignments and AUC.
+
+Pooled AUC rose from 0.837784 to 0.837867 and all five folds improved against the incumbent. The blend trailed the standalone stack on two folds. We tested it because ROC AUC depends on ordering and the median absolute test rank shift was 651 places. The earlier grid selection and model overlap limit confidence. The nested test of additional independent features remains open.
