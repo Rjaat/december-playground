@@ -146,3 +146,24 @@ We fixed the equal blend as the offset and fit one ridge-regularized Newton step
 Only the local disagreement correction cleared all five folds. Its effective test slope on the logit difference was -0.04935, moving the median rank by 200 places. The gain is small relative to control variation. This screen reuses folds and cached out-of-fold scores and does not refit the underlying 393 models inside each fold.
 
 Kaggle submission 60124142 scored 0.83887, up 0.00001 at displayed precision. Private improvement remains uncertain.
+
+## December 19 — Ranking, synthetic feature patterns and neural interactions
+
+The [Part 4 notebook](https://www.kaggle.com/code/goodpjw2008/s6e12-part-4-265-oof-gentf-bag-lb-0-83924) reports 0.83924. We did not use its leaderboard-fitted submission. The [adaptive rank experiment](https://www.kaggle.com/code/mzishran/employee-attrition-adaptive-gentf-rank-blend) motivated testing a normalized rank difference. No leaderboard scores enter the corrections.
+
+Run `extra_predictions.py` first to rebuild `outputs/incumbent.npz`. The regenerated 60124142 CSV matches the submitted file byte for byte (SHA-256 c8ebddf3dec55429bf4a6cdaecb537f14a03ffdbfbad168f88c14a996477300a). Use the same environments as before, with pyarrow for rank_screen.py.
+
+- `rank_screen.py` combines 10 sequence models in the previously credited Tsiakoulias bank. It computes normal scores separately on each fit and validation split and fits a single penalized correction on the fit split.
+- `pair_surprise.py` measures how often each field value appears together with others relative to independent frequencies, excluding the current row. It uses unlabelled train and test counts.
+- `value_offsets.py` estimates shrunken residual log-odds shifts per value on four folds at a time. Cached predictions can depend on labels in other folds. These tests are exploratory and a negative result is insufficient reason to reverse a correction.
+- Run `python kaggle-interactions/interactions.py` with PyTorch (local version 2.16.0) or push the folder to Kaggle. The model learns embeddings of exact values and coarse numeric bins, sums pair products and uses a two-layer network. The vocabulary and numeric scales use all unlabelled rows. Four fixed snapshots per fold avoid choosing epochs on validation AUC. Put Kaggle output in `outputs/nn/`. Local CPU output goes to `outputs/nn-local/`. Rerun `rank_screen.py` to compare each available run.
+
+| Correction | Pooled AUC | Folds improved |
+|---|---:|---:|
+| Reference 60124142 | 0.837872681 | — |
+| Sequence ranks | 0.837872098 | 1 |
+| Pair frequencies | 0.837857640 | 1 |
+| Per-value offsets | 0.837704692 | 0 |
+| Local neural interaction ranks | 0.837870911 | 0 |
+
+The CPU model alone reached 0.830375 pooled. All four corrections missed the adoption threshold. No submission. The private [Kaggle GPU run](https://www.kaggle.com/code/meraaz/december-attrition-interactions) was queued at 17:26 UTC. Its execution cap is 1,800 seconds. Version 1 uses the same model and training schedule as the local port.

@@ -40,6 +40,9 @@ def check(name, x, test):
         out["attrition"] = expit(pred)
         assert out.attrition.between(0, 1).all()
         out.to_csv(f"outputs/{name}.csv", index=False)
+        if name == "local-disagreement":
+            np.savez("outputs/incumbent.npz", ids=s.train.id, test_ids=s.sample.id,
+                     y=y, folds=s.folds_ref, z=oof, test=pred)
 
 
 check("hr-pairs", features[:len(y)], features[len(y):])
