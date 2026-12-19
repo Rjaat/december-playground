@@ -126,3 +126,23 @@ for a proper nested adds_anything evaluation and attribution writeup.
 Submission 60124024 scored 0.83886, tying 60039761. Run `python half_super.py` after rebuilding cross-bank and downloading the December 17 [dariushafshar super-bank](https://www.kaggle.com/datasets/dariushafshar/s6e12-oof-super-bank) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), see its README credits for the 32 underlying sources). We averaged its logits with the previous Part 4, Mamarin and Tsiakoulias blend. The script pins local file hashes. The stack arrays have no IDs, so alignment relies on documented CSV order, reproduced fold assignments and AUC.
 
 Pooled AUC rose from 0.837784 to 0.837867 and all five folds improved against the incumbent. The blend trailed the standalone stack on two folds. We tested it because ROC AUC depends on ordering and the median absolute test rank shift was 651 places. The earlier grid selection and model overlap limit confidence. The nested test of additional independent features remains open.
+
+## December 19 — Corrections to the equal blend
+
+Download the [CC0 original HR dataset](https://www.kaggle.com/datasets/uditjain13/employee-attrition-and-hr-analytics-2026) to `data/original/`. Run `python hr_pairs.py` then `python extra_predictions.py` with the equal-blend inputs, the local fold caches used by compare_xgb_v2.py and Mamarin's lab parquet files. The second command also runs residual_check.py. Results are in outputs/extra-check.json. No original employee ID is used. None of the 5,000 original rows matched all 27 competition features.
+
+We fixed the equal blend as the offset and fit one ridge-regularized Newton step on four folds at a time. Scaling used the same four folds. We averaged five corrections on test. The source features summarize frequency, missing combinations and smoothed attrition votes across individual fields and pairs.
+
+| Input | Pooled AUC | Folds improved |
+|---|---:|---:|
+| Equal blend | 0.837867 | — |
+| Original HR features | 0.837853 | 1 |
+| Shuffled HR control | 0.837870 | 3 |
+| Independent tree ensemble minus equal blend, log odds | 0.837873 | 5 |
+| Mamarin generative transformers | 0.837867 | 4 |
+| Mamarin original-neighbor model | 0.837872 | 4 |
+| All 39 Mamarin lab columns | 0.837853 | 1 |
+
+Only the local disagreement correction cleared all five folds. Its effective test slope on the logit difference was -0.04935, moving the median rank by 200 places. The gain is small relative to control variation. This screen reuses folds and cached out-of-fold scores and does not refit the underlying 393 models inside each fold.
+
+Kaggle submission 60124142 scored 0.83887, up 0.00001 at displayed precision. Private improvement remains uncertain.

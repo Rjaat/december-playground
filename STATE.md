@@ -4,11 +4,11 @@
 > update this file + `EXPERIMENTS.md` and commit. Resume from any machine via
 > *Rebuild on a fresh machine* below.
 
-**Last updated:** 2026-12-19 (equal blend tied public best)
+**Last updated:** 2026-12-19 (local disagreement correction reached 0.83887)
 **Competition:** https://www.kaggle.com/competitions/playground-series-s6e12
 (Predicting Employee Attrition) · target `attrition` · metric **ROC-AUC**
 **Deadline: 2026-12-31 23:59** · Playground (swag) · ~2,125 teams · our rank ≈ 442
-Kaggle reported four December submissions remaining after 60124024.
+Kaggle reported three December submissions remaining after 60124142.
 
 ## Standing (public LB)
 
@@ -20,8 +20,10 @@ Kaggle reported four December submissions remaining after 60124024.
 | 59977639 | Dec 16 | depth3 XGBoost v2 25% — **best independent** | **0.83737** |
 | 60022723 | Dec 17 | Mamarin stack133 attributed reproduction | 0.83884 |
 | 60039685 | Dec 18 | + Tsiakoulias cross-bank 50% | 0.83884 |
-| **60039761** | Dec 18 03:01 | **2/3 goodpjw2008 Part4 + 1/3 cross-bank — CURRENT BEST** | **0.83886** |
+| **60039761** | Dec 18 03:01 | **2/3 goodpjw2008 Part4 + 1/3 cross-bank** | **0.83886** |
 | 60124024 | Dec 19 16:52 UTC | 50% prior best + 50% 393-model stack | **0.83886** |
+
+| **60124142** | Dec 19 16:57 UTC | **Local tree disagreement correction** | **0.83887** |
 
 ## Verified local numbers (Dec 18 afternoon, fresh workspace)
 
@@ -53,6 +55,8 @@ stack-weighting and the cross-fitted Tsiakoulias logistic are structurally
 distinct — which is why baseline+stack blending still gains.
 
 ## Plan
+
+The latest screen used a fixed offset and held-out corrections (see EXPERIMENTS.md). The full nested comparison below remains open. Run `python hr_pairs.py` then `python extra_predictions.py` to reproduce the new best with local fold caches. Compare future candidates against the corrected scores.
 
 - [ ] **Run the nested `adds_anything()` evaluation** (author's tooling:
       `data/super-bank/load_bank.py`; test our independent ensemble OOF and the
