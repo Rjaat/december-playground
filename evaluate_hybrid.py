@@ -13,8 +13,8 @@ def load(folder):
     return combine(models)
 
 
-def contrast(a,b,old,old_test):
-    # Isolate the shift due to supervised fine-tuning on matched seeds.
+def contrast(a,b,old,old_test,name="hybrid-contrast"):
+    # Isolate the ranking change relative to a matched control.
     oof = z.copy()
     weights, gains = [], []
     for k in range(5):
@@ -31,7 +31,7 @@ def contrast(a,b,old,old_test):
     if eligible:
         pred = test+np.mean(weights)*(normal(b)-normal(old_test))
         assert np.isfinite(pred).all()
-        sample.assign(attrition=expit(pred)).to_csv(out/"hybrid-contrast.csv",index=False)
+        sample.assign(attrition=expit(pred)).to_csv(out/f"{name}.csv",index=False)
     return dict(auc=auc,weights=weights,gains=gains,eligible=eligible)
 
 

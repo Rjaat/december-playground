@@ -233,3 +233,22 @@ The updated [Part 4 artifacts](https://www.kaggle.com/datasets/goodpjw2008/s6e12
 Run `python test_hybrid.py` to check loss and gradients. Local execution of `python kaggle-hybrid/hybrid.py` runs two epochs on a small sample. Full run commands are `kaggle kernels push -p kaggle-hybrid --accelerator NvidiaTeslaT4 -t 7200`, then `kaggle kernels output meraaz/december-hybrid-field-transformer -p outputs/hybrid` and `python evaluate_hybrid.py`. Keep the previous random-field outputs in outputs/random and the incumbent cache. Comparing the previous model with itself returned zero rank changes on every fold.
 
 Standalone AUC improved on five folds from 0.834846582 to 0.835560671. Direct rank correction of 60124142 reached 0.837873891 vs 0.837872681, winning four folds. The gain of 0.000001211 was smaller than the paired fixed-prediction SE of 0.000001553. Using only the ranking difference between the two transformer versions scored 0.837872185 and helped two folds. No submission. See hybrid-v1.json for fold results.
+
+## December 20 — Employee subgroup specialists
+
+The [Kaggle leaderboard](https://www.kaggle.com/competitions/playground-series-s6e12/leaderboard) CSV downloaded December 20 around 10:30 UTC placed meraaz at 481 of 2,307 with 0.83887. Tenth was 0.83942 and third was 0.84164.
+
+Run `python specialists.py` with LightGBM and the incumbent cache. Each fold starts with 420 shared trees. Each row then gets 100 refinement trees, either global or specific to work mode, job level (1–2, 3, 4–5) or burnout (below 3, 3 to less than 5, at least 5). The refinements use the training margin as a fixed offset. Each group's trees see only that group's training rows. The specialist average uses equal weights on the three refined logits. The model families have the same number of trees per prediction but different total parameter counts. Change the cache directory when changing the model.
+
+| Standalone model | Pooled AUC |
+|---|---:|
+| Shared base | 0.835424 |
+| Shared refinement | 0.835465 |
+| Work mode | 0.835475 |
+| Job level | 0.835455 |
+| Burnout | 0.835592 |
+| Specialist average | 0.835567 |
+
+The average beat the shared refinement in every fold. Applied to the full ensemble it scored 0.837871989 versus 0.837872681, improving two folds. A correction based solely on the change from shared to specialist ranks improved one fold.
+
+Burnout was an exploratory follow-up selected after inspecting standalone folds. Run `python group_weights.py` after generating specialist, hybrid transformer and super-bank predictions. Ridge adjustments to the incumbent use rank differences from the burnout model, hybrid transformer and 393-model stack. Shared weights scored 0.837873025. Separate weights by burnout scored 0.837873235 but lost 0.000003153 on fold 0. No submission. Results in specialists-v1.json reuse validation folds and public model outputs.
