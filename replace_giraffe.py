@@ -1,4 +1,5 @@
-"""Refit the 393-member nested stack after swapping GIRAFFE v4 for v5."""
+"""Refit the 393-member nested stack after swapping GIRAFFE v4 for v5 or v6."""
+import argparse
 import importlib.util
 import json
 from hashlib import sha256
@@ -10,6 +11,10 @@ from sklearn.metrics import roc_auc_score
 from giraffe_update import load, new, old
 from rank_screen import folds, out, sample, y, z, test
 
+parser = argparse.ArgumentParser()
+parser.add_argument("--v6",action="store_true")
+v6 = parser.parse_args().v6
+stem = "replace-giraffe6" if v6 else "replace-giraffe"
 root = Path("data/full-bank")
 def verify(path,digest):
     assert sha256(path.read_bytes()).hexdigest()==digest,path
@@ -30,7 +35,11 @@ i = names.index("superduperspacezebra_"+old)
 a,b = load(old)
 np.testing.assert_array_equal(O[:,i],a)
 np.testing.assert_array_equal(T[:,i],b)
-O[:,i],T[:,i] = load(new)
+if v6:
+    from giraffe_v6 import verified_v6
+    O[:,i],T[:,i] = verified_v6()
+else:
+    O[:,i],T[:,i] = load(new)
 verify(root/"stack/stack_oof_logit.npy","b7ed3028059cf7f5c9f596388dec2780dab661e16a2512c9a504abab32a3b089")
 verify(root/"stack/stack_test_logit.npy","10110998581e5a73cf93c00f5626e47323406fb5f28d429f28dcf133e4931ab4")
 base = np.load(root/"stack/stack_oof_logit.npy").astype(float)
@@ -44,6 +53,6 @@ gains = bank.fold_aucs(y,score,folds)-bank.fold_aucs(y,z,folds)
 report = dict(stack_auc=r["auc"],previous_stack_auc=roc_auc_score(y,base),
               C=r["C"],auc=roc_auc_score(y,score),gains=gains.tolist())
 print(report)
-(out/"replace-giraffe.json").write_text(json.dumps(report,indent=2))
+(out/f"{stem}.json").write_text(json.dumps(report,indent=2))
 if min(gains)>0 and report["auc"]>roc_auc_score(y,z):
-    sample.assign(attrition=expit(pred)).to_csv(out/"replace-giraffe.csv",index=False)
+    sample.assign(attrition=expit(pred)).to_csv(out/f"{stem}.csv",index=False)

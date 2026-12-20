@@ -4,11 +4,11 @@
 > update this file + `EXPERIMENTS.md` and commit. Resume from any machine via
 > *Rebuild on a fresh machine* below.
 
-**Last updated:** 2026-12-20 (GIRAFFE v5 refit scored, public best 0.83887)
+**Last updated:** 2026-12-21 (GIRAFFE v6 refit scored, public best 0.83887)
 **Competition:** https://www.kaggle.com/competitions/playground-series-s6e12
 (Predicting Employee Attrition) · target `attrition` · metric **ROC-AUC**
 **Deadline: 2026-12-31 23:59** · Playground (swag) · 2,338 teams · rank 487 (Dec 20 snapshot)
-Kaggle reported four December submissions remaining after 60173288.
+Kaggle reported three December submissions remaining after 60180604.
 
 ## Standing (public LB)
 
@@ -25,6 +25,7 @@ Kaggle reported four December submissions remaining after 60173288.
 
 | **60124142** | Dec 19 16:57 UTC | **Local tree disagreement correction** | **0.83887** |
 | 60173288 | Dec 20 15:43 UTC | GIRAFFE v5 nested replacement | 0.83886 |
+| 60180604 | Dec 20 19:12 UTC | GIRAFFE v6 nested replacement | 0.83886 |
 
 ## Verified local numbers (Dec 18 afternoon, fresh workspace)
 
@@ -56,6 +57,9 @@ stack-weighting and the cross-fitted Tsiakoulias logistic are structurally
 distinct — which is why baseline+stack blending still gains.
 
 ## Plan
+
+- [ ] December 21. Evaluate the partial GIRAFFE transfer and its matched control with evaluate_transfer.py.
+- [x] December 21. GIRAFFE v6 nested replacement scored 0.83886. Keep 60124142.
 
 - [x] December 20. Tested short field sequences and GIRAFFE v5. Replacing v4 in the stack improved all five validation folds but scored 0.83886 public. Keep submission 60124142.
 
