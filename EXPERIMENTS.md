@@ -252,3 +252,19 @@ Run `python specialists.py` with LightGBM and the incumbent cache. Each fold sta
 The average beat the shared refinement in every fold. Applied to the full ensemble it scored 0.837871989 versus 0.837872681, improving two folds. A correction based solely on the change from shared to specialist ranks improved one fold.
 
 Burnout was an exploratory follow-up selected after inspecting standalone folds. Run `python group_weights.py` after generating specialist, hybrid transformer and super-bank predictions. Ridge adjustments to the incumbent use rank differences from the burnout model, hybrid transformer and 393-model stack. Shared weights scored 0.837873025. Separate weights by burnout scored 0.837873235 but lost 0.000003153 on fold 0. No submission. Results in specialists-v1.json reuse validation folds and public model outputs.
+
+## December 20 — Short field sequences and GIRAFFE v5
+
+The [Kaggle leaderboard](https://www.kaggle.com/competitions/playground-series-s6e12/leaderboard) at about 15:39 UTC showed 487 of 2,338 for meraaz (0.83887). Tenth was 0.83943 and third was 0.84164.
+
+Run `python field_context.py` with the incumbent cache. It fits separate frequency tables by class on four folds and scores the fifth by the difference in log likelihood. Fields with more than 25 distinct values use up to twelve quantile bins computed on unlabelled train and test rows. Each longer context shrinks toward the shorter one with 100 pseudo-observations. Average forward and reverse orders of both the CSV fields and a work-related grouping. Four tiny-array checks covered marginal likelihoods, short prefixes, label sign and held-out label independence. Use a new cache prefix when changing the model.
+
+Standalone AUC fell from 0.823578 for single fields to 0.822822 for pairs, 0.821524 for triples and 0.815254 for quadruples. The average of triples and quadruples as a correction gave 0.837869877 (one fold improved). The ranking change relative to pairs gave 0.837871704 (two folds improved).
+
+Download [Sofiya Maslennikova's GIRAFFE bank](https://www.kaggle.com/datasets/superduperspacezebra/s6e12-giraffe-pure-oof-bank) (CC0, December 20 snapshot) into data/giraffe20. Run `python giraffe_update.py` then `python replace_giraffe.py` with the full [dariushafshar prediction bank](https://www.kaggle.com/datasets/dariushafshar/s6e12-oof-super-bank) (CC BY 4.0, original authors listed in members.csv) installed as documented above.
+
+We verified the ID and five-fold map, hashes and v5 fold AUCs. Test arrays rely on documented CSV order. The new nine-family predictions reached 0.837504 versus 0.837370 for v4. The direct rank correction scored 0.837871555, losing all five folds. The ranking change from v4 to v5 scored 0.837873129, winning four. This motivated an exploratory swap inside the 393-member bank. Refit its logistic weights using the same nested selection protocol and replace the 50% component while holding the prior tree correction fixed. Base models and splits are reused, so the estimates are exploratory.
+
+The refitted stack rose from 0.837836412 to 0.837845644. Final validation AUC reached 0.837888133 versus 0.837872681. All five changes were positive, though fold 3 contributed most of the improvement and selected C=0.03 instead of 0.003. The gain cannot be attributed to the new column alone. Kaggle accepted all 299,867 predictions as submission 60173288.
+
+Submission 60173288 scored 0.83886 public, 0.00001 below the best. Keep 60124142 as the benchmark. See giraffe-comparison.json for exact metrics.
