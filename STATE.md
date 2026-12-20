@@ -56,6 +56,8 @@ distinct — which is why baseline+stack blending still gains.
 
 ## Plan
 
+- [ ] December 20. Random field transformer running. Retrieve both seeds and run evaluate_random.py as described in EXPERIMENTS.md.
+
 - [x] December 20. Class-conditional transformer v1 completed. Standalone AUC 0.832631. Rank correction improved one fold and reduced pooled AUC. No submission.
 
 December 19, 17:26 UTC. The sequence ranks, pair frequencies, per-value shifts and local neural corrections failed the five-fold check. Best remains 60124142. No new competition submission. Three slots last reported.

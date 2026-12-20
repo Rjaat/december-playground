@@ -191,3 +191,11 @@ Run `python test_generative.py` with PyTorch for full data coverage, likelihood 
 The preselected test is the same five-fold normalized rank correction as for the earlier neural model. Require positive pooled gain and an improvement in each fold before submission. The paired standard error treats predictions as fixed and does not capture training variation, overlapping folds or previous model selection. The public models in the incumbent were not refit within outer splits.
 
 Kaggle finished version 1 in about 14 minutes. IDs, held-out labels, split assignments and finite scores passed verification. Standalone AUC was 0.832630578. The normalized rank correction scored 0.837870505 against 0.837872681 for 60124142, a difference of -0.000002175 (paired fixed-prediction SE 0.000000979). Only fold 0 improved. No submission. Full metrics are in `generative-v1.json`.
+
+## December 20 — Random field order transformer
+
+[Private Kaggle job](https://www.kaggle.com/code/meraaz/december-random-field-transformer) increases width from 96 to 128 and uses four attention heads. Each batch draws a random order. At each position the model receives the previous field's value token, the next field identity and the hypothesized class. It restores canonical order before applying field-specific output heads. Both hypotheses use identical permutations. For each fold and seed, four random permutations and their reversals give eight likelihood ratios per row. Average those scores, then average seeds 73 and 137 equally. The seeds run concurrently when two GPUs are available.
+
+Run `python test_random_fields.py` for masking, causality and likelihood sign checks. The local `python kaggle-random/random_fields.py` smoke test uses two orders, one epoch and 2,000 training rows. For full training use `kaggle kernels push -p kaggle-random --accelerator NvidiaTeslaT4 -t 7200`. Retrieve both artifacts with `kaggle kernels output meraaz/december-random-field-transformer -p outputs/random` and run `python evaluate_random.py` against the incumbent cache. Only the two-seed mean enters the rank correction. Individual AUCs are diagnostic. Use the same five-fold criterion as version 1.
+
+The CPU tests passed on forward, reverse and shuffled orders. The refactored evaluator reproduced generative-v1.json exactly and rejected reversed IDs.
