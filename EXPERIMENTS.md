@@ -201,3 +201,25 @@ Run `python test_random_fields.py` for masking, causality and likelihood sign ch
 The CPU tests passed on forward, reverse and shuffled orders. The refactored evaluator reproduced generative-v1.json exactly and rejected reversed IDs.
 
 Both seeds finished in about 21 minutes. Seed 73 scored 0.834160 and seed 137 scored 0.833950. Their mean scored 0.834847, up 0.002216 from the fixed-order model. The architecture, field order and seed count all changed, so the gain cannot be attributed to ordering alone. The fitted correction moved slightly away from the new model in all five splits. Pooled AUC rose from 0.837872681 to 0.837874372, an increase of 0.000001691 with paired fixed-prediction SE 0.000001487. Fold 0 lost 0.000001792. Four folds improved. No submission. See random-fields-v1.json.
+
+## December 20 — Synthetic income matches
+
+Run `python income_matches.py` with the original [CC0 HR data](https://www.kaggle.com/datasets/uditjain13/employee-attrition-and-hr-analytics-2026) and incumbent cache. No exact match on all fields existed between the original and competition rows. Monthly income alone had a match for 98.18% of training rows and 98.13% of test rows. A shared income does not identify an employee or establish how the generator worked.
+
+Across all HR matches we measured the number of matching rows, agreement on role and job context, exact and approximate numerical similarity, and their interactions with original attrition. A regularized correction fitted on four folds at a time reached 0.837863920 versus 0.837872681 for the incumbent. Only one fold gained. A control shuffling features within matching-count groups reached 0.837862062. No submission.
+
+## December 20 — Nested stack and source overlap
+
+Download the full December 17 release of [dariushafshar's S6E12 OOF Super-Bank](https://www.kaggle.com/datasets/dariushafshar/s6e12-oof-super-bank) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), source authors and individual licenses in the bank's README and members.csv) to `data/full-bank/`. Run `python audit_overlap.py` with pyarrow and the previously credited Mamarin lab files. Of 39 lab models, 35 were included and four were represented by near-duplicates. The minimum correlation across train and test matches was 0.9999445. The 12 shuffled-label controls have no matching test predictions and were excluded from the blend.
+
+Run `python nested_additions.py` with the 60124142 cache, the original tree fold caches and both random-field seeds. The script verifies the reviewed helper and manifest, all 786 prediction files, shared folds, released stack predictions and local row order. The bank's manifest lists 235 exact fold matches, four equivalent partitions and 154 assumed splits. Underlying models are cached. The nesting applies to the logistic stacker's regularization choice, not to the original model training.
+
+For each independent addition we run the author's adds_anything function with the published nested baseline. We then replace only the bank half of 60124142 and retain its original correction to compare against the submitted model. This isolates the stack change. The two additions are tested separately and the folds have been reused across experiments.
+
+| Addition | Bank AUC | Final blend AUC | Improved final folds |
+|---|---:|---:|---:|
+| None | 0.837836412 | 0.837872681 | — |
+| Local tree ensemble | 0.837836845 | 0.837872836 | 4/5 |
+| Two-seed random field model | 0.837835301 | 0.837872197 | 1/5 |
+
+Both bank comparisons were ties under the source evaluator. Neither improved every final fold. Retain 60124142 and skip submission. See nested-audit.json for the exact metrics and overlap checks.

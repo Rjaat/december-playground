@@ -4,7 +4,7 @@
 > update this file + `EXPERIMENTS.md` and commit. Resume from any machine via
 > *Rebuild on a fresh machine* below.
 
-**Last updated:** 2026-12-20 (randomized transformer evaluated, public best 0.83887)
+**Last updated:** 2026-12-20 (nested comparisons complete, public best 0.83887)
 **Competition:** https://www.kaggle.com/competitions/playground-series-s6e12
 (Predicting Employee Attrition) · target `attrition` · metric **ROC-AUC**
 **Deadline: 2026-12-31 23:59** · Playground (swag) · ~2,125 teams · our rank ≈ 442
@@ -64,12 +64,9 @@ December 19, 17:26 UTC. The sequence ranks, pair frequencies, per-value shifts a
 
 - [x] December 19, 18:17 UTC. GPU v1 completed and predictions were verified. The rank correction, both disagreement tests and doubled tree correction failed to improve pooled AUC. No submission. See EXPERIMENTS.md.
 
-The latest screen used a fixed offset and held-out corrections (see EXPERIMENTS.md). The full nested comparison below remains open. Run `python hr_pairs.py` then `python extra_predictions.py` to reproduce the new best with local fold caches. Compare future candidates against the corrected scores.
+The latest screen used a fixed offset and held-out corrections (see EXPERIMENTS.md). The nested comparison below is complete. Run `python hr_pairs.py` then `python extra_predictions.py` to reproduce the new best with local fold caches. Compare future candidates against the corrected scores.
 
-- [ ] **Run the nested `adds_anything()` evaluation** (author's tooling:
-      `data/super-bank/load_bank.py`; test our independent ensemble OOF and the
-      updated Mamarin `lab_*`/`controls_*` files from `data/public-bank/`).
-      Decide the final composition from evidence, not guesswork.
+- [x] December 20. Nested tests of local trees and random-field transformers produced ties. Mamarin lab overlap audit found 35 included and four near-duplicate models. Income-match features lost on four folds. Retain 60124142.
 - [x] **Build the equal composite** via `half_super.py` (0.837867 OOF). Original plan — front-runner: ½ baseline + ½ super-bank
       (regenerate via `super_blend.py`, or whatever `adds_anything` validates).
       Save the submission CSV under `outputs/` and record OOF in EXPERIMENTS.md.

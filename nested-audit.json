@@ -1,0 +1,413 @@
+{
+  "income-matches": {
+    "missing_train": 0.018169501021167975,
+    "missing_test": 0.01865493702207979,
+    "matches": {
+      "auc": 0.8378639196551727,
+      "gains": [
+        -5.275863346532184e-06,
+        -3.0208341504467384e-05,
+        -1.2540385914805441e-05,
+        -7.257007756944489e-06,
+        1.0688333569874864e-05
+      ]
+    },
+    "control": {
+      "auc": 0.837862062010013,
+      "gains": [
+        -1.4488985045302272e-05,
+        -1.727303205256714e-05,
+        -3.4668568760221063e-06,
+        -4.060377187142805e-06,
+        -1.218825455173711e-05
+      ]
+    }
+  },
+  "nested-additions": {
+    "baseline": 0.8378364121866168,
+    "trees": {
+      "alone": 0.8362570109111237,
+      "base": 0.8378364121866168,
+      "with": 0.8378368447601224,
+      "paired": {
+        "mean": 4.325890552214773e-07,
+        "se": 3.4525023747855086e-07,
+        "better": 4,
+        "verdict": "tie",
+        "text": "+0.00000 +/- 0.00000, 4/5 folds better"
+      },
+      "text": "your OOF alone 0.83626; bank stack 0.83784; with yours 0.83784; paired +0.00000 +/- 0.00000, 4/5 folds better: tie",
+      "C": [
+        0.003,
+        0.003,
+        0.003,
+        0.003,
+        0.03
+      ],
+      "fold_gains": [
+        1.745702914446312e-07,
+        3.54203121277763e-07,
+        9.14719539002462e-08,
+        -2.1995164456445337e-07,
+        1.7626515540491994e-06
+      ],
+      "candidate_auc": 0.8378728359664913,
+      "candidate_gains": [
+        1.2673803162499553e-07,
+        1.27087172119289e-07,
+        1.274323022659729e-07,
+        -1.6164700222809358e-07,
+        5.317457298925632e-07
+      ]
+    },
+    "random": {
+      "alone": 0.8348465817540939,
+      "base": 0.8378364121866168,
+      "with": 0.8378353008911827,
+      "paired": {
+        "mean": -1.1048233855115442e-06,
+        "se": 5.902290212556897e-07,
+        "better": 1,
+        "verdict": "tie",
+        "text": "-0.00000 +/- 0.00000, 1/5 folds better"
+      },
+      "text": "your OOF alone 0.83485; bank stack 0.83784; with yours 0.83784; paired -0.00000 +/- 0.00000, 1/5 folds better: tie",
+      "C": [
+        0.003,
+        0.003,
+        0.003,
+        0.003,
+        0.03
+      ],
+      "fold_gains": [
+        -1.0470726078404269e-06,
+        -1.2239123128310325e-06,
+        8.127736967900034e-07,
+        -1.1526513571391561e-06,
+        -2.9132543465371086e-06
+      ],
+      "candidate_auc": 0.8378721965294349,
+      "candidate_gains": [
+        -4.161755746689977e-07,
+        -7.398288949245213e-07,
+        8.043945863844826e-07,
+        -8.867891706509923e-07,
+        -1.0100724860961918e-06
+      ]
+    }
+  },
+  "lab-overlap": {
+    "xgb_d3_value_te__earlystop": {
+      "member": "georgymamarin_xgb_d3_value_te_earlystop",
+      "included": true,
+      "correlation": {
+        "oof": 1.0,
+        "test": 0.9999999999999999
+      }
+    },
+    "lgb_l3_value_te__earlystop": {
+      "member": "georgymamarin_lgb_l3_value_te",
+      "included": false,
+      "correlation": {
+        "oof": 0.9999556547100493,
+        "test": 0.9999925919889501
+      }
+    },
+    "lgb_l3_value_te": {
+      "member": "georgymamarin_lgb_l3_value_te",
+      "included": true,
+      "correlation": {
+        "oof": 1.0,
+        "test": 1.0
+      }
+    },
+    "gam_boost__earlystop": {
+      "member": "georgymamarin_gam_boost_earlystop",
+      "included": true,
+      "correlation": {
+        "oof": 1.0,
+        "test": 1.0
+      }
+    },
+    "gam_boost": {
+      "member": "georgymamarin_gam_boost",
+      "included": true,
+      "correlation": {
+        "oof": 1.0,
+        "test": 0.9999999999999999
+      }
+    },
+    "glm_boost__earlystop": {
+      "member": "megayak_glm_boost",
+      "included": false,
+      "correlation": {
+        "oof": 1.0,
+        "test": 1.0
+      }
+    },
+    "glm_boost": {
+      "member": "megayak_glm_boost",
+      "included": false,
+      "correlation": {
+        "oof": 0.9999445469383742,
+        "test": 0.999991988477427
+      }
+    },
+    "token_tf__bestepoch": {
+      "member": "georgymamarin_token_tf_bestepoch",
+      "included": true,
+      "correlation": {
+        "oof": 1.0,
+        "test": 1.0
+      }
+    },
+    "token_tf": {
+      "member": "georgymamarin_token_tf",
+      "included": true,
+      "correlation": {
+        "oof": 1.0,
+        "test": 1.0
+      }
+    },
+    "realmlp_tokens_noval": {
+      "member": "georgymamarin_realmlp_tokens_noval",
+      "included": true,
+      "correlation": {
+        "oof": 1.0,
+        "test": 1.0
+      }
+    },
+    "glm_boost_no_glm_start": {
+      "member": "georgymamarin_glm_boost_no_glm_start",
+      "included": true,
+      "correlation": {
+        "oof": 1.0,
+        "test": 1.0
+      }
+    },
+    "glm_boost_no_counts": {
+      "member": "georgymamarin_glm_boost_no_counts",
+      "included": true,
+      "correlation": {
+        "oof": 0.9999999999999999,
+        "test": 1.0
+      }
+    },
+    "glm_boost_no_pair_keys": {
+      "member": "georgymamarin_glm_boost_no_pair_keys",
+      "included": true,
+      "correlation": {
+        "oof": 0.9999999999999999,
+        "test": 0.9999999999999999
+      }
+    },
+    "glm_boost_random_pairs_1": {
+      "member": "georgymamarin_glm_boost_random_pairs_1",
+      "included": true,
+      "correlation": {
+        "oof": 1.0,
+        "test": 1.0
+      }
+    },
+    "glm_boost_random_pairs_2": {
+      "member": "georgymamarin_glm_boost_random_pairs_2",
+      "included": true,
+      "correlation": {
+        "oof": 1.0,
+        "test": 0.9999999999999999
+      }
+    },
+    "glm_boost_random_pairs_3": {
+      "member": "georgymamarin_glm_boost_random_pairs_3",
+      "included": true,
+      "correlation": {
+        "oof": 1.0,
+        "test": 0.9999999999999999
+      }
+    },
+    "glm_boost_my3_pairs": {
+      "member": "georgymamarin_glm_boost_my3_pairs",
+      "included": true,
+      "correlation": {
+        "oof": 0.9999999999999999,
+        "test": 0.9999999999999999
+      }
+    },
+    "glm_boost_20_pairs": {
+      "member": "georgymamarin_glm_boost_20_pairs",
+      "included": true,
+      "correlation": {
+        "oof": 1.0,
+        "test": 0.9999999999999999
+      }
+    },
+    "glm_boost_pairs_plus_triples": {
+      "member": "georgymamarin_glm_boost_pairs_plus_triples",
+      "included": true,
+      "correlation": {
+        "oof": 1.0,
+        "test": 1.0
+      }
+    },
+    "lgb_l3_no_value_te": {
+      "member": "georgymamarin_lgb_l3_no_value_te",
+      "included": true,
+      "correlation": {
+        "oof": 1.0,
+        "test": 1.0
+      }
+    },
+    "xgb_d2_raw_lrstart": {
+      "member": "georgymamarin_xgb_d2_raw_lrstart",
+      "included": true,
+      "correlation": {
+        "oof": 1.0,
+        "test": 1.0
+      }
+    },
+    "xgb_d2_te_lrstart__cpu_rerun": {
+      "member": "georgymamarin_xgb_d2_te_lrstart_cpu_rerun",
+      "included": true,
+      "correlation": {
+        "oof": 1.0,
+        "test": 1.0
+      }
+    },
+    "xgb_d3_raw_lrstart": {
+      "member": "georgymamarin_xgb_d3_raw_lrstart",
+      "included": true,
+      "correlation": {
+        "oof": 1.0,
+        "test": 1.0
+      }
+    },
+    "xgb_d3_te_lrstart": {
+      "member": "georgymamarin_xgb_d3_te_lrstart",
+      "included": true,
+      "correlation": {
+        "oof": 1.0,
+        "test": 0.9999999999999999
+      }
+    },
+    "xgb_te_nostart": {
+      "member": "georgymamarin_xgb_te_nostart",
+      "included": true,
+      "correlation": {
+        "oof": 1.0,
+        "test": 1.0
+      }
+    },
+    "lgb_raw": {
+      "member": "georgymamarin_lgb_raw",
+      "included": true,
+      "correlation": {
+        "oof": 0.9999999999999999,
+        "test": 0.9999999999999999
+      }
+    },
+    "xgb_d2_pairkeys6_exact": {
+      "member": "georgymamarin_xgb_d2_pairkeys6_exact",
+      "included": true,
+      "correlation": {
+        "oof": 1.0,
+        "test": 1.0
+      }
+    },
+    "xgb_d2_knn_to_original": {
+      "member": "georgymamarin_xgb_d2_knn_to_original",
+      "included": true,
+      "correlation": {
+        "oof": 1.0,
+        "test": 1.0
+      }
+    },
+    "xgb_d2_knn_to_random_rows": {
+      "member": "georgymamarin_xgb_d2_knn_to_random_rows",
+      "included": true,
+      "correlation": {
+        "oof": 1.0,
+        "test": 0.9999999999999999
+      }
+    },
+    "lgb_d2_notebook": {
+      "member": "georgymamarin_lgb_d2_notebook",
+      "included": true,
+      "correlation": {
+        "oof": 1.0,
+        "test": 0.9999999999999999
+      }
+    },
+    "glm_splines_pairs": {
+      "member": "georgymamarin_glm_splines_pairs",
+      "included": true,
+      "correlation": {
+        "oof": 0.9999999999999999,
+        "test": 1.0
+      }
+    },
+    "gam_per_value": {
+      "member": "areebbb_gam_c0_01",
+      "included": false,
+      "correlation": {
+        "oof": 0.999955734367981,
+        "test": 0.9999565766467651
+      }
+    },
+    "realmlp_raw_30ep": {
+      "member": "georgymamarin_realmlp_raw_30ep",
+      "included": true,
+      "correlation": {
+        "oof": 1.0,
+        "test": 1.0
+      }
+    },
+    "realmlp_tokens_5seeds": {
+      "member": "georgymamarin_realmlp_tokens_5seeds",
+      "included": true,
+      "correlation": {
+        "oof": 1.0,
+        "test": 1.0
+      }
+    },
+    "realmlp_tokens_plus_te": {
+      "member": "georgymamarin_realmlp_tokens_plus_te",
+      "included": true,
+      "correlation": {
+        "oof": 0.9999999999999999,
+        "test": 1.0
+      }
+    },
+    "gen_tf_d256_e20_d": {
+      "member": "georgymamarin_gen_tf_d256_e20_d",
+      "included": true,
+      "correlation": {
+        "oof": 0.9999999999999999,
+        "test": 1.0
+      }
+    },
+    "gen_tf_d256_e20_e": {
+      "member": "georgymamarin_gen_tf_d256_e20_e",
+      "included": true,
+      "correlation": {
+        "oof": 1.0,
+        "test": 1.0
+      }
+    },
+    "gen_tf_d192_e10_b": {
+      "member": "georgymamarin_gen_tf_d192_e10_b",
+      "included": true,
+      "correlation": {
+        "oof": 0.9999999999999999,
+        "test": 0.9999999999999999
+      }
+    },
+    "gen_tf_author_settings": {
+      "member": "georgymamarin_gen_tf_author_settings",
+      "included": true,
+      "correlation": {
+        "oof": 1.0,
+        "test": 1.0
+      }
+    }
+  }
+}
