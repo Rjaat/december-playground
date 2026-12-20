@@ -4,7 +4,7 @@
 > update this file + `EXPERIMENTS.md` and commit. Resume from any machine via
 > *Rebuild on a fresh machine* below.
 
-**Last updated:** 2026-12-19 (local disagreement correction reached 0.83887)
+**Last updated:** 2026-12-20 (generative transformer evaluated, public best 0.83887)
 **Competition:** https://www.kaggle.com/competitions/playground-series-s6e12
 (Predicting Employee Attrition) · target `attrition` · metric **ROC-AUC**
 **Deadline: 2026-12-31 23:59** · Playground (swag) · ~2,125 teams · our rank ≈ 442
@@ -56,7 +56,7 @@ distinct — which is why baseline+stack blending still gains.
 
 ## Plan
 
-- [ ] December 20. Class-conditional transformer v1 launched on Kaggle. Run `evaluate_generative.py` after obtaining the output as documented in EXPERIMENTS.md.
+- [x] December 20. Class-conditional transformer v1 completed. Standalone AUC 0.832631. Rank correction improved one fold and reduced pooled AUC. No submission.
 
 December 19, 17:26 UTC. The sequence ranks, pair frequencies, per-value shifts and local neural corrections failed the five-fold check. Best remains 60124142. No new competition submission. Three slots last reported.
 
