@@ -4,7 +4,7 @@
 > update this file + `EXPERIMENTS.md` and commit. Resume from any machine via
 > *Rebuild on a fresh machine* below.
 
-**Last updated:** 2026-12-20 (generative transformer evaluated, public best 0.83887)
+**Last updated:** 2026-12-20 (randomized transformer evaluated, public best 0.83887)
 **Competition:** https://www.kaggle.com/competitions/playground-series-s6e12
 (Predicting Employee Attrition) · target `attrition` · metric **ROC-AUC**
 **Deadline: 2026-12-31 23:59** · Playground (swag) · ~2,125 teams · our rank ≈ 442
@@ -56,7 +56,7 @@ distinct — which is why baseline+stack blending still gains.
 
 ## Plan
 
-- [ ] December 20. Random field transformer running. Retrieve both seeds and run evaluate_random.py as described in EXPERIMENTS.md.
+- [x] December 20. Both randomized seeds completed and evaluated. Standalone AUC 0.834847. The correction helped 4/5 folds, pooled 0.837874372. No submission.
 
 - [x] December 20. Class-conditional transformer v1 completed. Standalone AUC 0.832631. Rank correction improved one fold and reduced pooled AUC. No submission.
 
