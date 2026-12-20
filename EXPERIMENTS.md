@@ -223,3 +223,13 @@ For each independent addition we run the author's adds_anything function with th
 | Two-seed random field model | 0.837835301 | 0.837872197 | 1/5 |
 
 Both bank comparisons were ties under the source evaluator. Neither improved every final fold. Retain 60124142 and skip submission. See nested-audit.json for the exact metrics and overlap checks.
+
+## December 20 — Hybrid generative and supervised training
+
+The updated [Part 4 artifacts](https://www.kaggle.com/datasets/goodpjw2008/s6e12-attrition-series-artifacts) describe a 0.83928 result using a rank adjustment fitted to 53 public scores. [Dual-scale rank fusion](https://www.kaggle.com/code/mikeyu2026/s6e12-breaking-into-top-15-lb-0-83926) also uses displayed scores as inputs. We excluded these adjustments because the test-only rankings cannot be checked against the five training folds. The hybrid training experiment builds on the earlier random-field model and the hybrid objective described in [Dimitrios Tsiakoulias's prediction bank](https://www.kaggle.com/datasets/dimitriostsiakoulias/s6e12-attrition-oof-test-predictions). No external predictions enter the neural training.
+
+[Private GPU run](https://www.kaggle.com/code/meraaz/december-hybrid-field-transformer) used the same two seeds, folds and order schedule as the randomized model. During epochs 11 and 12, score each training row under both labels and add 0.25 times binary cross entropy to the mean observed-class field loss. The classification logit is the likelihood ratio in log space plus training-fold prior log odds. The prior is constant within each fold and excluded from inference scores.
+
+Run `python test_hybrid.py` to check loss and gradients. Local execution of `python kaggle-hybrid/hybrid.py` runs two epochs on a small sample. Full run commands are `kaggle kernels push -p kaggle-hybrid --accelerator NvidiaTeslaT4 -t 7200`, then `kaggle kernels output meraaz/december-hybrid-field-transformer -p outputs/hybrid` and `python evaluate_hybrid.py`. Keep the previous random-field outputs in outputs/random and the incumbent cache. Comparing the previous model with itself returned zero rank changes on every fold.
+
+Standalone AUC improved on five folds from 0.834846582 to 0.835560671. Direct rank correction of 60124142 reached 0.837873891 vs 0.837872681, winning four folds. The gain of 0.000001211 was smaller than the paired fixed-prediction SE of 0.000001553. Using only the ranking difference between the two transformer versions scored 0.837872185 and helped two folds. No submission. See hybrid-v1.json for fold results.
