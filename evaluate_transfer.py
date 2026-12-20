@@ -17,6 +17,7 @@ def main():
     report = dict(transfer_auc=roc_auc_score(y,a),scratch_auc=roc_auc_score(y,c),
                   transfer_minus_scratch=gains,paired_se=float(se),
                   direct=screen("transfer",a,b),
+                  scratch_screen=screen("scratch",c,d),
                   difference=contrast(a,b,c,d,"transfer-difference"))
     print(json.dumps(report,indent=2))
     (out/"transfer-report.json").write_text(json.dumps(report,indent=2))

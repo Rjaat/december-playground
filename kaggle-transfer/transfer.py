@@ -113,6 +113,7 @@ def run(transfer,index=0):
         tr = torch.tensor(fit,device=device)
         ev = torch.tensor(np.r_[v,len(y)+np.arange(len(test))],device=device)
         snapshots = []
+        skipped = 0
         for epoch in range(epochs):
             net.train()
             for idx in tr[torch.randperm(len(tr),device=device)].split(batch):
@@ -122,9 +123,13 @@ def run(transfer,index=0):
                 scaler.scale(loss).backward()
                 scaler.unscale_(opt)
                 nn.utils.clip_grad_norm_(net.parameters(),1.)
+                previous_scale = scaler.get_scale()
                 scaler.step(opt)
                 scaler.update()
-                schedule.step()
+                if scaler.get_scale() >= previous_scale:
+                    schedule.step()
+                else:
+                    skipped += 1
             if epoch in (epochs-3,epochs-1):
                 net.eval()
                 with torch.no_grad(),torch.autocast(device_type=device,enabled=HOSTED):
@@ -134,7 +139,7 @@ def run(transfer,index=0):
         oof[v] = scores[:len(v)]
         folds[v] = k
         pred += scores[len(v):]/5
-        print(name,k,roc_auc_score(y[v],oof[v]),flush=True)
+        print(name,k,roc_auc_score(y[v],oof[v]),"skipped",skipped,flush=True)
     np.savez(out/f"{name}.npz",ids=train.id.to_numpy(),test_ids=test.id.to_numpy(),
              labels=y,folds=folds,oof=oof,test=pred)
 

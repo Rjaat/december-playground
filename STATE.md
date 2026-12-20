@@ -58,7 +58,7 @@ distinct — which is why baseline+stack blending still gains.
 
 ## Plan
 
-- [ ] December 21. Evaluate the partial GIRAFFE transfer and its matched control with evaluate_transfer.py.
+- [x] December 21. Partial transfer lost all five folds against scratch. Scratch correction gained less than its paired SE. Held both candidates. See transfer-v1.json and the scheduler caveat in EXPERIMENTS.md.
 - [x] December 21. GIRAFFE v6 nested replacement scored 0.83886. Keep 60124142.
 
 - [x] December 20. Tested short field sequences and GIRAFFE v5. Replacing v4 in the stack improved all five validation folds but scored 0.83886 public. Keep submission 60124142.
