@@ -1,0 +1,17 @@
+{
+  "id": "meraaz/december-attrition-generative",
+  "title": "December Attrition Generative",
+  "code_file": "generative.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": false,
+  "machine_shape": "NvidiaTeslaT4",
+  "competition_sources": [
+    "playground-series-s6e12"
+  ],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "model_sources": []
+}

@@ -56,6 +56,8 @@ distinct — which is why baseline+stack blending still gains.
 
 ## Plan
 
+- [ ] December 20. Class-conditional transformer v1 launched on Kaggle. Run `evaluate_generative.py` after obtaining the output as documented in EXPERIMENTS.md.
+
 December 19, 17:26 UTC. The sequence ranks, pair frequencies, per-value shifts and local neural corrections failed the five-fold check. Best remains 60124142. No new competition submission. Three slots last reported.
 
 - [x] December 19, 18:17 UTC. GPU v1 completed and predictions were verified. The rank correction, both disagreement tests and doubled tree correction failed to improve pooled AUC. No submission. See EXPERIMENTS.md.
