@@ -4,11 +4,11 @@
 > update this file + `EXPERIMENTS.md` and commit. Resume from any machine via
 > *Rebuild on a fresh machine* below.
 
-**Last updated:** 2026-12-21 (GIRAFFE v6 refit scored, public best 0.83887)
+**Last updated:** 2026-12-22 (award rules verified, public best 0.83887)
 **Competition:** https://www.kaggle.com/competitions/playground-series-s6e12
 (Predicting Employee Attrition) · target `attrition` · metric **ROC-AUC**
-**Deadline: 2026-12-31 23:59** · Playground (swag) · 2,338 teams · rank 487 (Dec 20 snapshot)
-Kaggle reported three December submissions remaining after 60180604.
+**Deadline: 2026-12-31 23:59** · Playground (swag) · 2,541 teams · rank 531 (Dec 22 snapshot)
+See [award rules and selection checklist](FINAL_SELECTION.md). No final selections changed by the December 22 audit.
 
 ## Standing (public LB)
 
@@ -26,6 +26,7 @@ Kaggle reported three December submissions remaining after 60180604.
 | **60124142** | Dec 19 16:57 UTC | **Local tree disagreement correction** | **0.83887** |
 | 60173288 | Dec 20 15:43 UTC | GIRAFFE v5 nested replacement | 0.83886 |
 | 60180604 | Dec 20 19:12 UTC | GIRAFFE v6 nested replacement | 0.83886 |
+| 60279450 | Dec 22 13:56 UTC | next2060 and GIRAFFE v6 refit | 0.83887 |
 
 ## Verified local numbers (Dec 18 afternoon, fresh workspace)
 
@@ -57,6 +58,8 @@ stack-weighting and the cross-fitted Tsiakoulias logistic are structurally
 distinct — which is why baseline+stack blending still gains.
 
 ## Plan
+
+- [x] December 22. Verified prize rules and submitted the 398-model v6 refit. Both 60124142 and 60279450 scored 0.83887 at displayed precision.
 
 - [x] December 21. Partial transfer lost all five folds against scratch. Scratch correction gained less than its paired SE. Held both candidates. See transfer-v1.json and the scheduler caveat in EXPERIMENTS.md.
 - [x] December 21. GIRAFFE v6 nested replacement scored 0.83886. Keep 60124142.
